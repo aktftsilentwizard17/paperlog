@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paperlog — a few research papers at a time</title>
+<meta name="description" content="Research papers without the feed. Trending, must-read and start-here lists across systems, ML, security and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📄</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1><span class="prompt">$</span> paperlog</h1>
+    <p class="tag">Research papers, minus the feed. A few at a time.</p>
+    <nav id="tabs" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="fieldbar" aria-label="Fields"></section>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<footer class="wrap foot">
+  <p>Data from arXiv, OpenAlex and Hugging Face Daily Papers. Refreshed daily. Last build: <span id="gen">…</span>.</p>
+  <p>No accounts, no tracking. Your read/saved lists live in this browser only.</p>
+  <p id="problems"></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

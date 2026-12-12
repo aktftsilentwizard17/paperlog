@@ -1,0 +1,72 @@
+[
+  {
+    "id": "os",
+    "name": "Operating systems",
+    "blurb": "Kernels, schedulers, file systems, virtualization.",
+    "arxiv": ["cs.OS", "cs.PF"],
+    "venues": ["S7407089168", "S4306420647", "S4306418317", "S4306421113"]
+  },
+  {
+    "id": "dist",
+    "name": "Distributed systems & databases",
+    "blurb": "Consensus, storage, query engines, things that fail in interesting ways.",
+    "arxiv": ["cs.DC", "cs.DB"],
+    "venues": ["S4210226185", "S4393915683", "S4306420602"]
+  },
+  {
+    "id": "arch",
+    "name": "Architecture & hardware",
+    "blurb": "CPUs, accelerators, memory systems, GPUs.",
+    "arxiv": ["cs.AR"],
+    "venues": ["S4393916863", "S4210171338", "S4210184388", "S7407086669"]
+  },
+  {
+    "id": "ml",
+    "name": "Machine learning",
+    "blurb": "Optimization, generalization, architectures, training recipes.",
+    "arxiv": ["cs.LG", "stat.ML", "cs.AI"],
+    "venues": ["S4363606243", "S4306419644", "S4306419637", "S118988714"]
+  },
+  {
+    "id": "nlp",
+    "name": "LLMs & NLP",
+    "blurb": "Language models, retrieval, evaluation, alignment.",
+    "arxiv": ["cs.CL"],
+    "venues": ["S4393915740", "S4363608991", "S4363608774", "S2729999759"]
+  },
+  {
+    "id": "vision",
+    "name": "Computer vision",
+    "blurb": "Recognition, generation, 3D, video.",
+    "arxiv": ["cs.CV"],
+    "venues": ["S4210176548", "S4363607764"]
+  },
+  {
+    "id": "sec",
+    "name": "Security & crypto",
+    "blurb": "Attacks, defenses, side channels, protocols.",
+    "arxiv": ["cs.CR"],
+    "venues": ["S4210233669", "S4306421123", "S4393917527", "S4306420590"]
+  },
+  {
+    "id": "net",
+    "name": "Networking",
+    "blurb": "Transport, congestion control, datacenter networks, measurement.",
+    "arxiv": ["cs.NI"],
+    "venues": ["S7407086014", "S4306420602", "S7407087996"]
+  },
+  {
+    "id": "theory",
+    "name": "Algorithms & theory",
+    "blurb": "Data structures, complexity, approximations, lower bounds.",
+    "arxiv": ["cs.DS", "cs.CC", "cs.CG"],
+    "venues": ["S7407087723", "S4210175768", "S4363608728"]
+  },
+  {
+    "id": "pl",
+    "name": "Languages & compilers",
+    "blurb": "Type systems, verification, optimization, runtimes.",
+    "arxiv": ["cs.PL"],
+    "venues": ["S4393917474", "S7407088133", "S4306418083", "S7407086784"]
+  }
+]
