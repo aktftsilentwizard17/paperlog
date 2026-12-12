@@ -2,6 +2,8 @@
 
 A small, quiet front end for reading research papers. No feed, no infinite scroll: three papers per field per day, a list of must-reads per field, and a few hand-ordered reading paths.
 
+**Live site: https://aktftsilentwizard17.github.io/paperlog/**
+
 Built because opening arXiv and seeing everything at once makes it easy to close the tab.
 
 ## What it shows
