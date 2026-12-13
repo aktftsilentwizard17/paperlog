@@ -47,9 +47,10 @@ function card(p, { mode, why, level, tag = "article" } = {}) {
   const isRead = state.read.has(p.id), isSaved = state.saved.has(p.id);
   const pdf = safeUrl(p.pdf), url = safeUrl(p.url);
   const el = h(tag, { class: "card" + (isRead ? " read" : "") },
-    h("h3", {}, level ? h("span", { class: "badge " + level }, level) : null,
-      url ? h("a", { href: url, target: "_blank", rel: "noopener" }, p.title) : p.title),
-    h("p", { class: "meta" }, meta),
+    h("header", { class: "ch" },
+      h("h3", {}, level ? h("span", { class: "badge " + level }, level) : null,
+        url ? h("a", { href: url, target: "_blank", rel: "noopener" }, p.title) : p.title),
+      h("p", { class: "meta" }, meta)),
     why ? h("p", { class: "why" }, why) : null,
     p.gist ? h("p", { class: "gist" }, p.gist) : null,
     p.abstract && p.abstract.length > (p.gist || "").length + 20
@@ -163,9 +164,23 @@ function render() {
   ({ today: viewToday, classics: viewClassics, paths: viewPaths, saved: viewSaved }[state.tab] || viewToday)(root);
 }
 
+// "2026-12-12 19:44 UTC" -> "updated today · 19:44 UTC". Warns if the daily build looks stuck.
+function showUpdated(stamp) {
+  const el = document.getElementById("updated");
+  const t = new Date(stamp.replace(" UTC", "Z").replace(" ", "T"));
+  if (isNaN(t)) { el.textContent = "updated " + stamp; return; }
+  const hours = (Date.now() - t.getTime()) / 36e5;
+  const sameDay = new Date().toDateString() === t.toDateString();
+  const when = sameDay ? "today" : hours < 48 ? "yesterday" : Math.floor(hours / 24) + " days ago";
+  el.textContent = `updated ${when} · ${stamp.slice(11)}`;
+  el.title = "Time of the last data build, refreshed daily at 05:30 UTC";
+  if (hours > 48) { el.classList.add("stale"); el.textContent += " · the daily refresh may be stuck"; }
+}
+
 fetch("data/papers.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
   state.data = d;
   document.getElementById("gen").textContent = d.generated;
+  showUpdated(d.generated);
   if (d.problems && d.problems.length)
     document.getElementById("problems").textContent = `${d.problems.length} source(s) failed on the last refresh, so some lists may be short.`;
   render();

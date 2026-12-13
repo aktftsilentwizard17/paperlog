@@ -21,7 +21,11 @@ h1 { font: 700 28px var(--mono); margin: 0; letter-spacing: -.5px; }
 .prompt { color: var(--accent); margin-right: 6px; }
 .by { margin: 2px 0 0; font: 12.5px var(--mono); color: var(--dim); }
 .by b { color: var(--accent); font-weight: 600; }
-.tag { margin: 8px 0 18px; color: var(--dim); }
+.tag { margin: 8px 0 4px; color: var(--dim); }
+.updated { margin: 0 0 16px; font: 12.5px var(--mono); color: var(--dim); }
+.updated::before { content: "●"; color: var(--accent); margin-right: 6px; font-size: 9px; vertical-align: 1px; }
+.updated.stale { color: var(--warn); }
+.updated.stale::before { color: var(--warn); }
 #tabs { display: flex; gap: 4px; flex-wrap: wrap; }
 #tabs button {
   font: 14px var(--mono); background: none; color: var(--dim); border: 0;
@@ -47,6 +51,9 @@ h2 .count { color: var(--dim); font-weight: 400; font-size: 14px; }
 
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 10px 0; }
 .card.read { opacity: .55; }
+.card { margin: 14px 0; transition: border-color .15s; }
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ch { padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
 .card h3 { font: 600 17px/1.35 var(--sans); margin: 0 0 4px; }
 .card h3 a { color: var(--text); }
 .card h3 a:hover { color: var(--accent); }
@@ -55,7 +62,8 @@ h2 .count { color: var(--dim); font-weight: 400; font-size: 14px; }
 .why { margin: 0 0 8px; color: var(--accent); font-size: 14px; }
 details summary { cursor: pointer; color: var(--dim); font: 13px var(--mono); }
 details p { margin: 8px 0 0; font-size: 14.5px; color: var(--text); }
-.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); }
 .btn {
   font: 12.5px var(--mono); background: none; color: var(--text); border: 1px solid var(--line);
   border-radius: 6px; padding: 3px 10px; cursor: pointer; text-decoration: none; display: inline-block;
