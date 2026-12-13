@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>paperlog — a few research papers at a time</title>
-<meta name="description" content="Research papers without the feed. Trending, must-read and start-here lists across systems, ML, security and more.">
+<title>paperlog — your one-stop destination for papers worth your time</title>
+<meta name="description" content="Your one-stop destination for research papers worth your time. Trending, must-read and start-here lists across systems, ML, security and more.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📄</text></svg>">
+<script>
+  // Set the theme before first paint so there is no flash. Dark unless the visitor chose light.
+  try { if (JSON.parse(localStorage.getItem("paperlog.theme")) === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
+    <button id="theme" type="button"></button>
     <h1><span class="prompt">$</span> paperlog</h1>
     <p class="by">designed &amp; built by <b>Arnav K</b></p>
-    <p class="tag">Research papers, minus the feed. A few at a time.</p>
+    <p class="tag">Your one-stop destination for papers worth your time.</p>
     <p id="updated" class="updated"></p>
     <nav id="tabs" aria-label="Sections"></nav>
   </div>

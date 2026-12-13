@@ -95,7 +95,6 @@ function section(f, kind, papers, label, sub, initial) {
 function viewToday(root) {
   const fs = state.data.fields.filter(f => state.fields.has(f.id));
   if (!fs.length) return root.append(h("div", { class: "empty" }, "Pick a field above. Two or three is plenty."));
-  root.append(h("p", { class: "hint" }, "Three per field. That's the whole point."));
   for (const f of fs) {
     if (f.trending.length >= 3)
       root.append(section(f, "trending", f.trending, "trending on Hugging Face, ranked by upvotes", null, 3));
@@ -163,6 +162,25 @@ function render() {
   root.replaceChildren();
   ({ today: viewToday, classics: viewClassics, paths: viewPaths, saved: viewSaved }[state.tab] || viewToday)(root);
 }
+
+// Dark by default; light is opt-in and remembered. index.html applies it before first paint.
+function setupTheme() {
+  const btn = document.getElementById("theme");
+  const paint = () => {
+    const light = document.documentElement.dataset.theme === "light";
+    btn.textContent = light ? "☾ dark" : "☀ light";
+    btn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+  };
+  btn.addEventListener("click", () => {
+    const light = document.documentElement.dataset.theme !== "light";
+    if (light) document.documentElement.dataset.theme = "light";
+    else delete document.documentElement.dataset.theme;
+    LS.set("theme", light ? "light" : "dark");
+    paint();
+  });
+  paint();
+}
+setupTheme();
 
 // "2026-12-12 19:44 UTC" -> "updated today · 19:44 UTC". Warns if the daily build looks stuck.
 function showUpdated(stamp) {

@@ -1,12 +1,15 @@
 :root {
   --bg: #0e1116; --panel: #151a22; --line: #252c38; --text: #d6dce5; --dim: #8b95a5;
-  --accent: #7ee787; --accent-dim: #2a4a30; --warn: #e3b341;
+  --accent: #7ee787; --accent-dim: #2a4a30; --warn: #e3b341; --bad: #ff7b72;
   --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: light) {
-  :root { --bg: #f7f8fa; --panel: #ffffff; --line: #dde1e8; --text: #1d232c; --dim: #5d6877;
-          --accent: #1a7f37; --accent-dim: #d6efdc; --warn: #9a6700; }
+/* Dark is the default. Light only when the visitor picks it (toggle, remembered). */
+:root[data-theme="light"] {
+  --bg: #f7f8fa; --panel: #ffffff; --line: #dde1e8; --text: #1d232c; --dim: #5d6877;
+  --accent: #1a7f37; --accent-dim: #d6efdc; --warn: #9a6700; --bad: #cf222e;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { background: var(--bg); }
@@ -17,6 +20,13 @@ a:hover { text-decoration: underline; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
 
 .top { border-bottom: 1px solid var(--line); padding: 26px 0 0; }
+.top .wrap { position: relative; }
+#theme {
+  position: absolute; top: 0; right: 18px; font: 12.5px var(--mono); color: var(--dim);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  padding: 4px 12px; cursor: pointer;
+}
+#theme:hover { color: var(--accent); border-color: var(--accent); }
 h1 { font: 700 28px var(--mono); margin: 0; letter-spacing: -.5px; }
 .prompt { color: var(--accent); margin-right: 6px; }
 .by { margin: 2px 0 0; font: 12.5px var(--mono); color: var(--dim); }
@@ -73,7 +83,7 @@ details p { margin: 8px 0 0; font-size: 14.5px; color: var(--text); }
 .badge { font: 11.5px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-right: 6px; color: var(--dim); }
 .badge.intro { color: var(--accent); border-color: var(--accent); }
 .badge.intermediate { color: var(--warn); border-color: var(--warn); }
-.badge.advanced { color: #ff7b72; border-color: #ff7b72; }
+.badge.advanced { color: var(--bad); border-color: var(--bad); }
 
 .more { margin: 8px 0 0; }
 .more .btn { padding: 5px 14px; }
